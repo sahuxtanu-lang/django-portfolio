@@ -1,0 +1,202 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio</title>
+
+    <link rel="stylesheet" href="{% static 'home/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2>My Portfolio</h2>
+
+        <div class="nav-links">
+           
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+         <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </nav>
+
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="profile-photo">
+    <img src="{% static 'home/profile.png' %}" alt="Profile Photo">
+</div>
+
+        <div class="hero-text">
+            <p class="hello">Hello, I'm</p>
+
+            <h1>Tanu Sahu</h1>
+
+            <h2>BCA Student & Aspiring Developer</h2>
+
+            <p>
+                I love learning technology, building projects
+                and exploring the world of web development.
+            </p>
+
+            <a href="#projects" class="btn">View My Work</a>
+            <div class="social-links">
+    <a href="#" class="social-btn">GitHub</a>
+    <a href="#" class="social-btn">LinkedIn</a>
+</div>
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+   <section id="about">
+    <h2>About Me</h2>
+
+    <div class="about-content">
+        <p>
+            I am a BCA student with an interest in programming,
+            web development and software development.
+        </p>
+
+        <p>
+            I enjoy learning new technologies and building projects
+            that help me improve my practical skills.
+        </p>
+
+        <p>
+            Currently, I am exploring Python, Django, Java,
+            SQL and other areas of computer science.
+        </p>
+    </div>
+</section>
+
+    <!-- Skills Section -->
+  <section id="skills">
+    <h2>My Skills</h2>
+
+    <p class="section-intro">
+        Technologies and tools I am currently learning and working with.
+    </p>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <h3>Python</h3>
+            <p>Programming</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Django</h3>
+            <p>Web Development</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>HTML</h3>
+            <p>Frontend</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Frontend</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Java</h3>
+            <p>Programming</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>SQL</h3>
+            <p>Database</p>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- Projects Section -->
+   <section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="projects-container">
+
+        {% for project in projects %}
+
+        <div class="project-card">
+            {% if project.image %}
+    <img src="{{ project.image.url }}" alt="{{ project.title }}">
+{% endif %}
+
+            <h3>{{ project.title }}</h3>
+
+            <p>{{ project.description }}</p>
+
+            <p class="technology">
+                <strong>Technology:</strong>
+                {{ project.technology }}
+            </p>
+
+            {% if project.github_link %}
+                <a href="{{ project.github_link }}" target="_blank" class="btn">
+                    View on GitHub
+                </a>
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <p>No projects added yet.</p>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+
+    <!-- Contact Section -->
+    <section id="contact">
+    <h2>Contact Me</h2>
+
+    <p>Have a question or want to work together? Send me a message!</p>
+    {% if messages %}
+    {% for message in messages %}
+        <div class="success-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+    <form method="POST" class="contact-form">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Send Message
+        </button>
+
+    </form>
+</section>
+
+    <footer>
+        <p>© 2026 Your Name. All Rights Reserved.</p>
+    </footer>
+    <script>
+    function toggleMenu() {
+        document.querySelector(".nav-links").classList.toggle("active");
+    }
+</script>
+
+</body>
+</html>
